@@ -1,6 +1,6 @@
 ### A note from Hilary, the human
 
-I've been having a lot of fun training small LLMs with various architectures for specific tasks. It's not hard to do so, and you probably need less data and less compute than you think!
+I've been having a lot of fun training LLMs from scratch with various architectures for specific tasks. It's not hard to do, and you probably need less data and less compute than you think to get reasonable results!
 
 After Anthropic announced that their 5.6 and future models would no longer support pre-training, I had Opus 5.5 write a book on everything it knows about pre-training, then asked Astra 6.3 to review and enhance it. This is entirely machine generated, with a small injection of my philosophy on creating models (every experiment you do should teach you, the human, something new).
 
