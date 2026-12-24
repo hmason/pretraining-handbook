@@ -1,3 +1,13 @@
+### A note from Hilary, the human
+
+I've been having a lot of fun training small LLMs with various architectures for specific tasks. It's not hard to do so, and you probably need less data and less compute than you think!
+
+After Anthropic announced that their 5.6 and future models would no longer support pre-training, I had Opus 5.5 write a book on everything it knows about pre-training, then asked Astra 6.3 to review and enhance it. This is entirely machine generated, with a small injection of my philosophy on creating models (every experiment you do should teach you, the human, something new).
+
+The repo is set up for people and machines to use; the book supports human learning, the skills are agent-ready, and the code samples are (hopefully) useful for all.
+
+Patches, errata, and new contributions are very welcome!
+
 # Training an LLM from scratch: a pre-training handbook
 
 Pre-training language models from random weights, on three tiers of hardware: a single RTX 3090 (the measured reference machine), a 512 GB Mac Studio (M5 Ultra), and rented NVIDIA clusters. Written as a foundation for future work, including new architectures.
