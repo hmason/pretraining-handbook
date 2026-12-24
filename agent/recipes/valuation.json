@@ -1,0 +1,10 @@
+{
+ "question":"Should we replace part of a prose budget with code?",
+ "lesson":"At fixed training positions a new source can improve one domain by displacing another. Measure both before counting the aggregate gain.",
+ "prediction":"Adding code improves average loss but worsens prose by more than 0.05 bits per byte.",
+ "rival":"Representation transfer keeps prose within the allowed margin.",
+ "next_test":"Vary source fractions at the same token budget, then repeat on disjoint real document families.",
+ "seeds":[11,22], "steps":12, "max_updates":48, "capacity":320,
+ "min_gain":0.01,"max_regression":0.05,
+ "arms":[{"name":"prose","vocab":320,"sources":["prose"]},{"name":"mixed","vocab":320}]
+}

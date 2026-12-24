@@ -1,0 +1,26 @@
+{"lesson": "An output class can absorb probability even when it never occurs as a correct label. Masking removes that competition while retaining the same physical head.", "prediction": "Masking will help 320 entries but leave 384 ahead by at least 0.01 bits per byte on average.", "rival": "The unused classes explain the whole difference. Excluding them will bring 320 within 0.01 of 384 or reverse the ranking.", "stage": "plan", "time": "2026-12-24T12:38:54+00:00"}
+{"arm": "unmasked320", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:54+00:00"}
+{"arm": "unmasked320", "bpb": 1.59616, "digest": "7fff48ee7466431e2b6b9d9682c567b1e022af435c9a58a12d30b9f29de53427", "file": "unmasked320.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "masked320", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "masked320", "bpb": 1.56427, "digest": "9250d44138ff3739b659b855487c4fd70068274df030badb27bfeac84f788858", "file": "masked320.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "full384", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "full384", "bpb": 1.54793, "digest": "441af3c34940588f9a20a09073f4eff95535e45c01410209eacf04c053a5089c", "file": "full384.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "unmasked320", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "unmasked320", "bpb": 1.78087, "digest": "566da3ed46213796eab140689094c5f6f28a1ec05de93f1b1f839b1fcf215897", "file": "unmasked320.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "masked320", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "masked320", "bpb": 1.74625, "digest": "8cf4360889b9760db04294e97c3802edc0c16bad3081c4e6124aa28431d185f2", "file": "masked320.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "full384", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:55+00:00"}
+{"arm": "full384", "bpb": 1.65056, "digest": "f767f7154316f8c9e558571d62cc3bf76478e4940e784006d009b856c2b0dc2b", "file": "full384.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "unmasked320", "seed": 33, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "unmasked320", "bpb": 1.54056, "digest": "a0cb464809393a0a4dd8268673aef379910ecbbfc40ef7ccb1dc231c763e7d47", "file": "unmasked320.33.json", "seed": 33, "stage": "measured", "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "masked320", "seed": 33, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "masked320", "bpb": 1.50769, "digest": "173de7798d678aad8727da1aefbaaf4cf370ecd45bee7554c513801284e9d2f9", "file": "masked320.33.json", "seed": 33, "stage": "measured", "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "full384", "seed": 33, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "full384", "bpb": 1.48306, "digest": "46b23226bc1b65217c2d0056ad31f2fd40606f6177f8cd19130de5c8b7af407e", "file": "full384.33.json", "seed": 33, "stage": "measured", "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "unmasked320", "seed": 44, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "unmasked320", "bpb": 1.59546, "digest": "e7819667929dc5a9fec1cea285359d2bcf149dd5fc0e70a8a1f0df633e7e33ad", "file": "unmasked320.44.json", "seed": 44, "stage": "measured", "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "masked320", "seed": 44, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:56+00:00"}
+{"arm": "masked320", "bpb": 1.56649, "digest": "cbc42dc63c3510e3ff210f71ac788bc9bceb07baf16d80c3386c8ada2968012b", "file": "masked320.44.json", "seed": 44, "stage": "measured", "time": "2026-12-24T12:38:57+00:00"}
+{"arm": "full384", "seed": 44, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:57+00:00"}
+{"arm": "full384", "bpb": 1.4795, "digest": "459568d8dec14d807ab117641ebcb110f4f9ca1928b94d66616d7b244563bb69", "file": "full384.44.json", "seed": 44, "stage": "measured", "time": "2026-12-24T12:38:57+00:00"}
+{"next_test": "Repeat on unseen document families and hold bytes constant separately to test whether coverage explains the residual difference.", "selected": "full384", "stage": "proxy_decision", "time": "2026-12-24T12:38:57+00:00"}

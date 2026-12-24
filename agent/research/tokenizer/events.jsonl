@@ -1,0 +1,14 @@
+{"lesson": "A tokenizer changes the amount of text covered by a step. The output head is padded and impossible IDs are masked.", "prediction": "384 entries will beat 320 and 288 on this generated mix.", "rival": "The larger vocabulary leaves rare output classes poorly trained and hurts generalization.", "stage": "plan", "time": "2026-12-24T12:39:05+00:00"}
+{"arm": "base320", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:05+00:00"}
+{"arm": "base320", "bpb": 1.56427, "digest": "e3ee40ca7e3eca4ada3cd30fdce71044fc22953a804a5c6871cbee9b08e9572d", "file": "base320.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "small288", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "small288", "bpb": 3.21868, "digest": "b75a3d32a89aa1e28c63c37746689ce694a51988d5679d27dae83cf95f3a20a1", "file": "small288.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "large384", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "large384", "bpb": 1.54793, "digest": "c99fc40c8987b91eb46ecfdc21b97ecf9a5e0d92f06c44b52da89c4d669c3bdb", "file": "large384.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "base320", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "base320", "bpb": 1.74625, "digest": "55a9bfeae39612a3c54ded32088a9fc9ded198e01cb1f667cd79e760f372f1a5", "file": "base320.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "small288", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "small288", "bpb": 3.29762, "digest": "6da674c8f2699fcaa2dc68a7d16e4434af138110b4c94a26cd35df4d48ba1f4c", "file": "small288.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "large384", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:06+00:00"}
+{"arm": "large384", "bpb": 1.65056, "digest": "070e0eb8f9aae5c71c1512c7457cd4057b79d4fcdb1d37433a2676ab744a6059", "file": "large384.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:39:07+00:00"}
+{"next_test": "Repeat the comparison at equal text exposure with native heads.", "selected": "large384", "stage": "proxy_decision", "time": "2026-12-24T12:39:07+00:00"}

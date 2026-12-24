@@ -1,0 +1,1 @@
+{"explanation": "Sharing cut stored parameters from 43,872 to 34,400, yet both models execute two passes. Loss increased on both seeds. Measure a new trade-off if storage is the binding constraint.", "stage": "interpretation", "time": "2026-12-24T12:39:40+00:00"}

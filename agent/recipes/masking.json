@@ -1,0 +1,18 @@
+{
+  "question": "Does excluding unused output rows remove the 384-entry tokenizer's advantage at fixed shape?",
+  "prediction": "Masking will help 320 entries but leave 384 ahead by at least 0.01 bits per byte on average.",
+  "rival": "The unused classes explain the whole difference. Excluding them will bring 320 within 0.01 of 384 or reverse the ranking.",
+  "lesson": "An output class can absorb probability even when it never occurs as a correct label. Masking removes that competition while retaining the same physical head.",
+  "next_test": "Repeat on unseen document families and hold bytes constant separately to test whether coverage explains the residual difference.",
+  "seeds": [11, 22, 33, 44],
+  "steps": 30,
+  "max_updates": 360,
+  "capacity": 384,
+  "min_gain": 0.01,
+  "max_regression": 0.05,
+  "arms": [
+    {"name":"unmasked320", "vocab":320},
+    {"name":"masked320", "vocab":320, "mask":true},
+    {"name":"full384", "vocab":384}
+  ]
+}

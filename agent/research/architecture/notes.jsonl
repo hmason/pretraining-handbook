@@ -1,0 +1,1 @@
+{"explanation": "GQA stayed within 0.1 BPB of dense on each seed, as predicted, but the declared selection rule needs a gain. Retain dense for quality. Compare compact caches before deciding on a latency target.", "stage": "interpretation", "time": "2026-12-24T12:39:40+00:00"}

@@ -1,0 +1,14 @@
+{"lesson": "A tokenizer changes the amount of text covered by a step. The output head is padded and impossible IDs are masked.", "prediction": "384 entries will beat 320 and 288 on this generated mix.", "rival": "The larger vocabulary leaves rare output classes poorly trained and hurts generalization.", "stage": "plan", "time": "2026-12-24T12:35:58+00:00"}
+{"arm": "base320", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:35:58+00:00"}
+{"arm": "base320", "bpb": 1.56427, "file": "base320.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:35:59+00:00"}
+{"arm": "small288", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:35:59+00:00"}
+{"arm": "small288", "bpb": 3.21868, "file": "small288.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:35:59+00:00"}
+{"arm": "large384", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:35:59+00:00"}
+{"arm": "large384", "bpb": 1.54793, "file": "large384.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:36:00+00:00"}
+{"arm": "base320", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:36:00+00:00"}
+{"arm": "base320", "bpb": 1.74625, "file": "base320.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:36:00+00:00"}
+{"arm": "small288", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:36:00+00:00"}
+{"arm": "small288", "bpb": 3.29762, "file": "small288.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:36:00+00:00"}
+{"arm": "large384", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:36:00+00:00"}
+{"arm": "large384", "bpb": 1.65056, "file": "large384.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:36:00+00:00"}
+{"next_test": "Repeat the comparison at equal text exposure with native heads.", "selected": "large384", "stage": "proxy_decision", "time": "2026-12-24T12:36:00+00:00"}

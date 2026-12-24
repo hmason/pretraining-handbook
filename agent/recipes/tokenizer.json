@@ -1,0 +1,10 @@
+{
+ "question":"Which of three byte BPE candidates should advance at fixed head shape?",
+ "lesson":"A tokenizer changes the amount of text covered by a step. The output head is padded and impossible IDs are masked.",
+ "prediction":"384 entries will beat 320 and 288 on this generated mix.",
+ "rival":"The larger vocabulary leaves rare output classes poorly trained and hurts generalization.",
+ "next_test":"Repeat the comparison at equal text exposure with native heads.",
+ "seeds":[11,22],"steps":30,"max_updates":180,"capacity":384,
+ "min_gain":0.01,"max_regression":0.05,
+ "arms":[{"name":"base320","vocab":320,"mask":true},{"name":"small288","vocab":288,"mask":true},{"name":"large384","vocab":384,"mask":true}]
+}

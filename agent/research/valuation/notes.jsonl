@@ -1,0 +1,1 @@
+{"explanation": "Code improved enough to lower the mean, but prose lost 0.1602 BPB. Under the predeclared 0.05 limit the mixed recipe fails. Reducing the code fraction could change this trade-off.", "stage": "interpretation", "time": "2026-12-24T12:39:40+00:00"}

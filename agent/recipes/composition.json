@@ -1,0 +1,10 @@
+{
+ "question":"Can one shared block replace two distinct blocks at fixed operation count?",
+ "lesson":"Reuse reduces the number of stored weights, while a forward pass still applies two blocks.",
+ "prediction":"Sharing will reduce parameters but increase loss on at least one seed.",
+ "rival":"The templates are simple enough that a shared block matches both layers.",
+ "next_test":"Repeat on held-out source families and compare measured latency at matched quality.",
+ "seeds":[11,22],"steps":8,"max_updates":32,"capacity":320,
+ "min_gain":0.01,"max_regression":0.05,
+ "arms":[{"name":"distinct","vocab":320,"kind":["gqa","gqa"],"norm":"rms","channel":"swiglu"},{"name":"shared","vocab":320,"kind":["gqa"],"loops":2,"norm":"rms","channel":"swiglu"}]
+}

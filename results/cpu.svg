@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="280">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#193045" font-size="15">
+<text x="20" y="27">Held-out bits per byte by mixture and exposure (lower is better)</text>
+<text x="185" y="51" fill="#135c84">Prose</text><text x="264" y="51" fill="#a44213">Code</text>
+<text x="20" y="84">prose × 1</text>
+<rect x="150" y="67" width="119.25815" height="14" fill="#135c84"/>
+<text x="275.25815" y="79">1.08</text>
+<rect x="150" y="86" width="421.6388" height="14" fill="#a44213"/>
+<text x="577.6388" y="98">3.83</text>
+<text x="20" y="134">prose × 2</text>
+<rect x="150" y="117" width="118.47274999999999" height="14" fill="#135c84"/>
+<text x="274.47275" y="129">1.08</text>
+<rect x="150" y="136" width="420.6037" height="14" fill="#a44213"/>
+<text x="576.6037" y="148">3.82</text>
+<text x="20" y="184">broad × 1</text>
+<rect x="150" y="167" width="157.168" height="14" fill="#135c84"/>
+<text x="313.168" y="179">1.43</text>
+<rect x="150" y="186" width="205.50805" height="14" fill="#a44213"/>
+<text x="361.50805" y="198">1.87</text>
+<text x="20" y="234">broad × 2</text>
+<rect x="150" y="217" width="152.66405" height="14" fill="#135c84"/>
+<text x="308.66405" y="229">1.39</text>
+<rect x="150" y="236" width="209.12210000000002" height="14" fill="#a44213"/>
+<text x="365.12210000000005" y="248">1.90</text>
+</g></svg>

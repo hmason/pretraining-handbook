@@ -1,0 +1,10 @@
+{"lesson": "Reuse reduces the number of stored weights, while a forward pass still applies two blocks.", "prediction": "Sharing will reduce parameters but increase loss on at least one seed.", "rival": "The templates are simple enough that a shared block matches both layers.", "stage": "plan", "time": "2026-12-24T12:36:02+00:00"}
+{"arm": "distinct", "seed": 11, "stage": "fit", "steps": 8, "time": "2026-12-24T12:36:02+00:00"}
+{"arm": "distinct", "bpb": 2.78997, "file": "distinct.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:36:03+00:00"}
+{"arm": "shared", "seed": 11, "stage": "fit", "steps": 8, "time": "2026-12-24T12:36:03+00:00"}
+{"arm": "shared", "bpb": 2.9151, "file": "shared.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:36:03+00:00"}
+{"arm": "distinct", "seed": 22, "stage": "fit", "steps": 8, "time": "2026-12-24T12:36:03+00:00"}
+{"arm": "distinct", "bpb": 2.88234, "file": "distinct.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:36:03+00:00"}
+{"arm": "shared", "seed": 22, "stage": "fit", "steps": 8, "time": "2026-12-24T12:36:03+00:00"}
+{"arm": "shared", "bpb": 2.97474, "file": "shared.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:36:03+00:00"}
+{"next_test": "Repeat on held-out source families and compare measured latency at matched quality.", "selected": "distinct", "stage": "proxy_decision", "time": "2026-12-24T12:36:03+00:00"}

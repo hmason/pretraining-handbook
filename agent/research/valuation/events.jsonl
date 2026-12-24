@@ -1,0 +1,10 @@
+{"lesson": "At fixed training positions a new source can improve one domain by displacing another. Measure both before counting the aggregate gain.", "prediction": "Adding code improves average loss but worsens prose by more than 0.05 bits per byte.", "rival": "Representation transfer keeps prose within the allowed margin.", "stage": "plan", "time": "2026-12-24T12:39:02+00:00"}
+{"arm": "prose", "seed": 11, "stage": "fit", "steps": 12, "time": "2026-12-24T12:39:02+00:00"}
+{"arm": "prose", "bpb": 2.76223, "digest": "0d063c64cf84b0629f42315f1bb2f8d8ec0793fd6c4e46c148f8a6197aeef165", "file": "prose.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:39:03+00:00"}
+{"arm": "mixed", "seed": 11, "stage": "fit", "steps": 12, "time": "2026-12-24T12:39:03+00:00"}
+{"arm": "mixed", "bpb": 2.48293, "digest": "f1a1bf3e5ed1c58c566128cb45c0c2d259c0190faa34b8a4c34a54f9783856f5", "file": "mixed.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:39:03+00:00"}
+{"arm": "prose", "seed": 22, "stage": "fit", "steps": 12, "time": "2026-12-24T12:39:03+00:00"}
+{"arm": "prose", "bpb": 2.73224, "digest": "1b21299f2b637152cb6a0412ff02345812f1e2bf48edf2e8b6444f6f4ca2b352", "file": "prose.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:39:03+00:00"}
+{"arm": "mixed", "seed": 22, "stage": "fit", "steps": 12, "time": "2026-12-24T12:39:03+00:00"}
+{"arm": "mixed", "bpb": 2.44127, "digest": "2e5a05235e4f926c5ae7196b37a3434594d3565e2ad426751bcbf0915621aa27", "file": "mixed.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:39:03+00:00"}
+{"next_test": "Vary source fractions at the same token budget, then repeat on disjoint real document families.", "selected": "prose", "stage": "proxy_decision", "time": "2026-12-24T12:39:03+00:00"}

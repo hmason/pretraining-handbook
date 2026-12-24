@@ -1,0 +1,18 @@
+{
+ "plateau":["Check realized LR and update/weight ratios on the same windows.","If parameters move, compare unique source coverage and larger validation slices before changing capacity.","Save batch IDs, schedule and loss by source.",17],
+ "nan":["Replay the first nonfinite step with the same weights and FP32.","If it persists, inspect empty target masks and extreme inputs. Otherwise locate the first precision-sensitive operation.","Keep the last good state and batch offsets.",24],
+ "exploding-gradients":["Log pre-clip norms by layer and verify the global label count.","Check a single batch against the summed micro-batches before adjusting LR or clipping.","Record optimizer moments and the first outlying tensor.",24],
+ "attention-collapse":["Compare entropy at equal numbers of allowed keys.","A first-position entropy of zero is expected. Inspect mask polarity and QK norms for later positions.","Preserve score percentiles and mask examples.",23],
+ "dead-experts":["Count assignments and measure task-only router gradients.","At top-1 check for p divided by itself. If gradients exist, compare skew with and without balancing.","Save load histograms per layer and pass.",16],
+ "representation-collapse":["Compare variance across different prompts by layer.","Check duplicate inputs, activation saturation and an earlier checkpoint before blaming architecture.","Retain anonymized activation summaries.",17],
+ "forgetting":["Rescore an old task with the original template.","If it still regresses, compare equal-step branches with and without replay.","Save both task suites and checkpoint revisions.",26],
+ "rare-tokens":["Count IDs in the actual packed stream and compare with the tokenizer sample.","Separate unused controls from rare content. Test exact strings before changing the vocabulary.","Keep ID histograms and tokenizer hash.",22],
+ "repetition":["Compare greedy generation with cache on and off.","If logits match, inspect training repeats and sampling sensitivity. Otherwise inspect offsets first.","Save seed, prompt IDs and first divergent position.",18],
+ "long-context":["Score identical suffixes with full and truncated prefixes.","Check the position convention and document resets before interpreting retrieval failure.","Record lengths, key depth and distractors.",23],
+ "memorization":["Measure continuation overlap on authorized canaries against matched controls.","Check duplicate families before attributing the effect to model size.","Store counts and restricted evidence references only.",27],
+ "low-utilization":["Compare synthetic-resident and real input throughput.","If only real input stalls, inspect reads and copies. Otherwise profile kernels and synchronization.","Keep a warm trace and step percentiles.",8],
+ "deadlock":["Compare the last collective and its shape on every rank.","Inspect divergent control flow and skipped empty batches before changing timeouts.","Keep per-rank sequence numbers and topology.",25],
+ "checkpoint":["Validate completion metadata and all shard digests.","Restore the previous complete snapshot in scratch and compare next IDs. Leave damaged artifacts intact.","Record generation IDs, cursor and hashes.",25],
+ "leakage":["Inject positive controls at every offset into a disposable training copy.","If controls fail, repair the detector before interpreting zero hits. Review flagged matches and rescore.","Keep overlap lengths and detector revision.",21],
+ "reward-hacking":["Compare verifier reward with hidden-task success.","Inspect high-reward failures and timeouts, then test the checker on adversarial fixtures.","Preserve verifier versions, aggregate outcomes and rejected cases.",26]
+}

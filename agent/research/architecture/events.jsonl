@@ -1,0 +1,10 @@
+{"lesson": "Two query heads sharing keys and values can use less stored state. This CPU implementation expands them for attention, so timing cannot establish a serving gain.", "prediction": "GQA will stay within 0.1 bits per byte of dense at width 32.", "rival": "Sharing removes features the task needs, and quality drops by more than 0.1.", "stage": "plan", "time": "2026-12-24T12:38:59+00:00"}
+{"arm": "dense", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:59+00:00"}
+{"arm": "dense", "bpb": 1.61051, "digest": "08432dba8660ba048c7b425439df8845ac804f639cb831a46f7928a99129642b", "file": "dense.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:38:59+00:00"}
+{"arm": "grouped", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:38:59+00:00"}
+{"arm": "grouped", "bpb": 1.63102, "digest": "81de34e9e0fba1f07f344056ee410440114e5c08630f7b6b0c2deb2b11f3b70f", "file": "grouped.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:39:00+00:00"}
+{"arm": "dense", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:00+00:00"}
+{"arm": "dense", "bpb": 1.62356, "digest": "d766b41916f10d4c6bad81b6a4f5b9a0cc2539ddf100070fb51695957dd61206", "file": "dense.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:39:00+00:00"}
+{"arm": "grouped", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:39:00+00:00"}
+{"arm": "grouped", "bpb": 1.70061, "digest": "e25fac7bfa654581de635ac4b394c0f3259755bf1e692254bafafc66f4eb0375", "file": "grouped.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:39:00+00:00"}
+{"next_test": "Measure compact cached decoding and test width 64 before choosing a deployment layout.", "selected": "dense", "stage": "proxy_decision", "time": "2026-12-24T12:39:00+00:00"}

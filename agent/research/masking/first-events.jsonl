@@ -1,0 +1,26 @@
+{"lesson": "An output class can absorb probability even when it never occurs as a correct label. Masking removes that competition while retaining the same physical head.", "prediction": "Masking will help 320 entries but leave 384 ahead by at least 0.01 bits per byte on average.", "rival": "The unused classes explain the whole difference. Excluding them will bring 320 within 0.01 of 384 or reverse the ranking.", "stage": "plan", "time": "2026-12-24T12:34:36+00:00"}
+{"arm": "unmasked320", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:36+00:00"}
+{"arm": "unmasked320", "bpb": 1.59616, "file": "unmasked320.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:34:37+00:00"}
+{"arm": "masked320", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:37+00:00"}
+{"arm": "masked320", "bpb": 1.56427, "file": "masked320.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:34:37+00:00"}
+{"arm": "full384", "seed": 11, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:37+00:00"}
+{"arm": "full384", "bpb": 1.54793, "file": "full384.11.json", "seed": 11, "stage": "measured", "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "unmasked320", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "unmasked320", "bpb": 1.78087, "file": "unmasked320.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "masked320", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "masked320", "bpb": 1.74625, "file": "masked320.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "full384", "seed": 22, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "full384", "bpb": 1.65056, "file": "full384.22.json", "seed": 22, "stage": "measured", "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "unmasked320", "seed": 33, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "unmasked320", "bpb": 1.54056, "file": "unmasked320.33.json", "seed": 33, "stage": "measured", "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "masked320", "seed": 33, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:38+00:00"}
+{"arm": "masked320", "bpb": 1.50769, "file": "masked320.33.json", "seed": 33, "stage": "measured", "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "full384", "seed": 33, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "full384", "bpb": 1.48306, "file": "full384.33.json", "seed": 33, "stage": "measured", "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "unmasked320", "seed": 44, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "unmasked320", "bpb": 1.59546, "file": "unmasked320.44.json", "seed": 44, "stage": "measured", "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "masked320", "seed": 44, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "masked320", "bpb": 1.56649, "file": "masked320.44.json", "seed": 44, "stage": "measured", "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "full384", "seed": 44, "stage": "fit", "steps": 30, "time": "2026-12-24T12:34:39+00:00"}
+{"arm": "full384", "bpb": 1.4795, "file": "full384.44.json", "seed": 44, "stage": "measured", "time": "2026-12-24T12:34:39+00:00"}
+{"next_test": "Repeat on unseen document families and hold bytes constant separately to test whether coverage explains the residual difference.", "selected": "full384", "stage": "proxy_decision", "time": "2026-12-24T12:34:39+00:00"}

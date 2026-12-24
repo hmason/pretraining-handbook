@@ -1,0 +1,431 @@
+{
+  "plan": {
+    "id": "plan",
+    "version": 1,
+    "area": "planning",
+    "skill": "agent/skills/llm-plan/SKILL.md",
+    "description": "Choose a training budget and falsifiable objective for a proposed LLM run.",
+    "requires": [],
+    "status": "derived",
+    "reference": "20-experiments.md",
+    "implementation": "code/fit_scaling.py",
+    "inputs": [
+      "scope",
+      "compute",
+      "deadline"
+    ],
+    "metrics": [
+      "FLOPs",
+      "accelerator hours",
+      "bytes"
+    ],
+    "constraint": "6ND omits attention and repeated applications.",
+    "procedure": [
+      "Ask what deployment mistake would outweigh a lower development loss. Record a protected slice and the minimum gain before ranking candidates.",
+      "Compute N and D at three points on the same budget using Chapter 6. Separate training, search, evaluation, failure reserve and inference. Replace peak rates with a representative sustained measurement.",
+      "Return a cost range and the smallest proxy that could change the recommendation. If the optimum is on a grid boundary, widen the grid before extrapolating."
+    ]
+  },
+  "data-audit": {
+    "id": "data-audit",
+    "version": 1,
+    "area": "data-acquisition",
+    "skill": "agent/skills/llm-data-audit/SKILL.md",
+    "description": "Characterize an unfamiliar language corpus and check lineage, overlap and retention risks before processing.",
+    "requires": [
+      "plan"
+    ],
+    "status": "unit-tested",
+    "reference": "21-corpus-engineering.md",
+    "implementation": "code/corpus.py",
+    "inputs": [
+      "records",
+      "snapshot"
+    ],
+    "metrics": [
+      "bytes",
+      "document counts",
+      "overlaps"
+    ],
+    "constraint": "Never train on a sealed test split during selection.",
+    "procedure": [
+      "Identify snapshot, permissions, source family, stable IDs, related editions and intended splits. Work from a restricted manifest when text is sensitive.",
+      "Run the local data audit on an authorized JSONL sample. Compare byte and document shares. Review low-volume languages, boilerplate, damaged formatting and contamination controls by hand.",
+      "Return a retention and overlap report with blind spots. Detecting no exact duplicates leaves near copies and translated answers unresolved."
+    ]
+  },
+  "data-clean": {
+    "id": "data-clean",
+    "version": 1,
+    "area": "data-processing",
+    "skill": "agent/skills/llm-data-clean/SKILL.md",
+    "description": "Construct and validate a repeatable cleaning, deduplication and packing policy for language data.",
+    "requires": [
+      "data-audit"
+    ],
+    "status": "unit-tested",
+    "reference": "21-corpus-engineering.md",
+    "implementation": "code/pipeline.py",
+    "inputs": [
+      "records",
+      "holdouts"
+    ],
+    "metrics": [
+      "exclusion reasons",
+      "coverage",
+      "bytes"
+    ],
+    "constraint": "A normalized comparison key can conflate meaningful source differences.",
+    "procedure": [
+      "Give raw, comparison and training views separate identities. Preserve tabs, math signs, case and identifiers in the training view.",
+      "Use clean with a new directory for exact matches. Label near matches separately. Test positive controls at every stride offset and review connected duplicate families before deleting unique passages.",
+      "Compare accepted and rejected records by source. Replay a damaged shard and verify the cursor. Report the retained coverage and any useful losses."
+    ]
+  },
+  "tokenizer": {
+    "id": "tokenizer",
+    "version": 1,
+    "area": "tokenizer-engineering",
+    "skill": "agent/skills/llm-tokenizer/SKILL.md",
+    "description": "Train and select candidate tokenizers with round-trip controls and proxy model comparisons.",
+    "requires": [
+      "data-clean"
+    ],
+    "status": "proxy-tested",
+    "reference": "22-tokenizer-engineering.md",
+    "implementation": "code/segmentation.py",
+    "inputs": [
+      "training sample",
+      "vocabularies",
+      "capacity"
+    ],
+    "metrics": [
+      "bits per byte",
+      "bytes per position",
+      "rare IDs"
+    ],
+    "constraint": "Do not compare raw cross-entropy per token across vocabularies.",
+    "procedure": [
+      "Pin segmentation, training sample, reserved IDs and the scoring byte ranges. Exercise controls in ordinary text after reloading.",
+      "Use the tokenizer recipe with attainable vocabulary sizes. Compare native heads on fixed text separately from fixed positions with unused logits masked. Report source slices and variance across seeds.",
+      "Recommend an ID map only for the measured budget. Explain why compression may reverse its ranking with a fixed number of updates."
+    ]
+  },
+  "architecture": {
+    "id": "architecture",
+    "version": 1,
+    "area": "model-architecture",
+    "skill": "agent/skills/llm-architecture/SKILL.md",
+    "description": "Compose or compare decoder mixers, channel layers, normalization and shared depth in the CPU lab.",
+    "requires": [
+      "tokenizer"
+    ],
+    "status": "proxy-tested",
+    "reference": "23-architecture-lab.md",
+    "implementation": "code/architectures.py",
+    "inputs": [
+      "mixers",
+      "width",
+      "channel",
+      "loops"
+    ],
+    "metrics": [
+      "loss",
+      "parameters",
+      "latency"
+    ],
+    "constraint": "Learned positions in Tiny differ from the RoPE GPT.",
+    "procedure": [
+      "Check compatibility for the precise code path. Count unique weights, executed layers and cache separately. Mark support unknown when evidence is absent.",
+      "Use the composition recipe for a custom stack. Check suffix causality, finite gradients, hidden state resets and a dense reference where available. Test task-only router gradients.",
+      "Compare loss and measured time at equal tuning effort. Explain which bottleneck changed and what would invalidate the proxy result."
+    ]
+  },
+  "train": {
+    "id": "train",
+    "version": 1,
+    "area": "training",
+    "skill": "agent/skills/llm-train/SKILL.md",
+    "description": "Launch or resume an authorized pretraining run using verified inputs and a recoverable checkpoint.",
+    "requires": [
+      "architecture"
+    ],
+    "status": "unit-tested",
+    "reference": "07-the-training-loop.md",
+    "implementation": "code/ref_gpt.py",
+    "inputs": [
+      "config",
+      "token streams",
+      "output"
+    ],
+    "metrics": [
+      "updates",
+      "positions",
+      "validation loss"
+    ],
+    "constraint": "A verified manifest can still describe the wrong dataset.",
+    "procedure": [
+      "Verify the independent manifest digest, available memory, optimizer settings, data order and intended token count. Keep the original run directory intact.",
+      "Use the lab trainer for a short intentional non-interval stop. Confirm the next batch and weights against an uninterrupted run before extending the schedule.",
+      "Return a checkpoint path, budget spent and next comparison step. State which parts of replay require fixed hardware."
+    ]
+  },
+  "ablation": {
+    "id": "ablation",
+    "version": 1,
+    "area": "optimization",
+    "skill": "agent/skills/llm-ablation/SKILL.md",
+    "description": "Design paired ablations and learning-rate sweeps that isolate a proposed model improvement.",
+    "requires": [
+      "train"
+    ],
+    "status": "proxy-tested",
+    "reference": "24-optimization.md",
+    "implementation": "code/optimization.py",
+    "inputs": [
+      "arms",
+      "seed list",
+      "budget"
+    ],
+    "metrics": [
+      "paired gains",
+      "slice changes"
+    ],
+    "constraint": "Do not treat checkpoints of one trajectory as independent seeds.",
+    "procedure": [
+      "Write the effect being estimated. Hold the tokenizer, examples and order constant unless they are the treatment. Define seed pairs and decision thresholds before running.",
+      "Run both policies on the same grid budget. When the best rates are at an edge, document the uncertainty and expand symmetrically within budget.",
+      "Report each paired difference, regressions and selection cost. A validation-selected optimum needs a fresh confirmation set."
+    ]
+  },
+  "monitor": {
+    "id": "monitor",
+    "version": 1,
+    "area": "distributed-systems",
+    "skill": "agent/skills/llm-monitor/SKILL.md",
+    "description": "Monitor a training job for lost progress, rank skew, stalled input or incomplete checkpoints.",
+    "requires": [
+      "train"
+    ],
+    "status": "unit-tested",
+    "reference": "25-distributed-training.md",
+    "implementation": "code/recovery.py",
+    "inputs": [
+      "logs",
+      "topology",
+      "cursor"
+    ],
+    "metrics": [
+      "tokens per second",
+      "rank skew",
+      "lost work"
+    ],
+    "constraint": "Offline replay does not verify network recovery.",
+    "procedure": [
+      "Reconstruct intended global positions per update from data replicas, accumulation and context. Compare logged throughput over matched windows.",
+      "Inspect rank times and last completed collective, queue delays and completion manifests. Distinguish a slow checkpoint from a deadlock. Preserve the last complete snapshot.",
+      "Report useful throughput, budget remaining and the earliest anomalous step. Recommend a diagnostic before any destructive restart."
+    ]
+  },
+  "evaluate": {
+    "id": "evaluate",
+    "version": 1,
+    "area": "evaluation",
+    "skill": "agent/skills/llm-evaluate/SKILL.md",
+    "description": "Measure comparable held-out loss and task regressions for language model candidates.",
+    "requires": [
+      "train"
+    ],
+    "status": "proxy-tested",
+    "reference": "10-evaluation-during-pre-training.md",
+    "implementation": "code/experiment.py",
+    "inputs": [
+      "checkpoints",
+      "validation records"
+    ],
+    "metrics": [
+      "bits per byte",
+      "intervals",
+      "task success"
+    ],
+    "constraint": "Do not sum sampled nats over unscored bytes.",
+    "procedure": [
+      "Freeze text IDs, templates, context conventions, decoding budget and scorer. Separate the development and sealed release suites.",
+      "Score identical target bytes. Pair errors by document family. Compare uncertainty over documents separately from retraining seeds. Include the worst protected slice.",
+      "State whether the measured difference changes the choice and how sensitive it is to the target population."
+    ]
+  },
+  "posttrain": {
+    "id": "posttrain",
+    "version": 1,
+    "area": "post-training",
+    "skill": "agent/skills/llm-posttrain/SKILL.md",
+    "description": "Compare supervised, preference and verifiable-reward objectives from a common base model.",
+    "requires": [
+      "evaluate"
+    ],
+    "status": "unit-tested",
+    "reference": "26-post-training.md",
+    "implementation": "code/objectives.py",
+    "inputs": [
+      "base",
+      "demonstrations",
+      "verifier"
+    ],
+    "metrics": [
+      "success",
+      "cost per solve",
+      "forgetting"
+    ],
+    "constraint": "Training prompt success is not held-out transfer.",
+    "procedure": [
+      "Start with a frozen base and a hidden task family. Encode trusted role IDs separately from literal text and verify the shifted answer mask.",
+      "Run the objectives lab. Check empty masks, detached reference scores, zero-variance groups and gradients. Account for rejected generations and verifier cost.",
+      "Contrast reward, hidden success and forgetting. State how a weak checker could select the wrong policy."
+    ]
+  },
+  "export": {
+    "id": "export",
+    "version": 1,
+    "area": "inference",
+    "skill": "agent/skills/llm-export/SKILL.md",
+    "description": "Export a reference GPT checkpoint and verify tokenizer, logits, cached generation and serving behavior.",
+    "requires": [
+      "evaluate"
+    ],
+    "status": "unit-tested",
+    "reference": "18-running-the-model.md",
+    "implementation": "code/export_hf.py",
+    "inputs": [
+      "checkpoint",
+      "tokenizer",
+      "runtime"
+    ],
+    "metrics": [
+      "logit error",
+      "cache bytes",
+      "latency"
+    ],
+    "constraint": "A successful load cannot certify semantic equivalence.",
+    "procedure": [
+      "Compare checkpoint tokenizer identity and reserved IDs before conversion. Choose a fresh destination and preserve the original precision reference.",
+      "Run the export integration test. Compare ordinary IDs, logits and cached greedy tokens before changing precision. Measure first-token and decode latency separately.",
+      "Report runtime revision, dtype, maximum error and measured memory. With divergent tokens inspect logit margins and position offsets."
+    ]
+  },
+  "debug": {
+    "id": "debug",
+    "version": 1,
+    "area": "debugging",
+    "skill": "agent/skills/llm-debug/SKILL.md",
+    "description": "Diagnose a specific training, sampling or data failure with a minimal discriminating test.",
+    "requires": [
+      "train"
+    ],
+    "status": "unit-tested",
+    "reference": "17-debugging.md",
+    "implementation": "code/checks.py",
+    "inputs": [
+      "failure trace",
+      "batch IDs"
+    ],
+    "metrics": [
+      "first divergence",
+      "reproduction rate"
+    ],
+    "constraint": "Separate a broken measurement from a model regression.",
+    "procedure": [
+      "Choose the nearest symptom from the diagnostic registry. Preserve the relevant checkpoint, input identifiers and failing offsets.",
+      "Change one variable in a scratch replay. Compare the first divergent operation, then reproduce the failure before accepting a proposed fix.",
+      "Explain what the evidence rules out. Add a regression case and verify the recovered path against its previous reference."
+    ]
+  },
+  "research": {
+    "id": "research",
+    "version": 1,
+    "area": "research",
+    "skill": "agent/skills/llm-research/SKILL.md",
+    "description": "Run a hypothesis-driven language model study and teach the human how the evidence changes the decision.",
+    "requires": [
+      "ablation",
+      "evaluate"
+    ],
+    "status": "proxy-tested",
+    "reference": "20-experiments.md",
+    "implementation": "code/studies.py",
+    "inputs": [
+      "question",
+      "prediction",
+      "rival",
+      "controls"
+    ],
+    "metrics": [
+      "effect size",
+      "cost",
+      "replication"
+    ],
+    "constraint": "A selection rule cannot infer whether a free-text causal claim is true.",
+    "procedure": [
+      "Before opening scores, record a prediction and the strongest competing account. Translate the relevant metric into one concrete example for the human.",
+      "Use a budgeted recipe. Explain the comparison and expected discriminator before launch. At a surprise preserve the old prediction, isolate the changed condition and test the rival.",
+      "Append the decision, contradictory evidence, limits and a transfer question with its worked answer. Keep routine telemetry separate from the teaching note."
+    ]
+  },
+  "scaling": {
+    "id": "scaling",
+    "version": 1,
+    "area": "hardware",
+    "skill": "agent/skills/llm-scaling/SKILL.md",
+    "description": "Size a larger model from measured hardware rates and a controlled ladder of proxy budgets.",
+    "requires": [
+      "plan"
+    ],
+    "status": "derived",
+    "reference": "06-scaling-laws-and-sizing-the-run.md",
+    "implementation": "code/fit_scaling.py",
+    "inputs": [
+      "compute ladder",
+      "loss",
+      "sustained rate"
+    ],
+    "metrics": [
+      "regret",
+      "holdout error",
+      "cost"
+    ],
+    "constraint": "A single fixed-ratio curve cannot identify optimal tokens per parameter.",
+    "procedure": [
+      "Group runs by recipe and precision. Identify repeated budgets. Reserve the largest comparable budget as a forecast check.",
+      "Fit the loss curve on smaller budgets and compare against the holdout. Use several N,D pairs per budget if selecting a token ratio. Include active and total MoE costs separately.",
+      "Return prediction errors, sensitivity and a cost range. If data are inadequate, propose the cheapest missing measurement."
+    ]
+  },
+  "release": {
+    "id": "release",
+    "version": 1,
+    "area": "release",
+    "skill": "agent/skills/llm-release/SKILL.md",
+    "description": "Evaluate readiness for a model release and document rollback criteria without publishing artifacts.",
+    "requires": [
+      "export",
+      "posttrain"
+    ],
+    "status": "implemented",
+    "reference": "27-release.md",
+    "implementation": "code/serving.py",
+    "inputs": [
+      "release packet",
+      "protected metrics"
+    ],
+    "metrics": [
+      "tail latency",
+      "safety and task regressions"
+    ],
+    "constraint": "Passing a lab check alone cannot justify a production rollout.",
+    "procedure": [
+      "Freeze the selected artifact and protected metrics before opening the sealed task suite. Verify provenance and data restrictions.",
+      "Compare serving precision, tail latency, benign refusals, tool permissions and task regressions under the intended load. Record inconclusive evidence explicitly.",
+      "Return the release decision, prior compatible artifact, owner and conditions for rollback. Publishing is a separate action."
+    ]
+  }
+}

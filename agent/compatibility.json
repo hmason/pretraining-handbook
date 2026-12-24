@@ -1,0 +1,15 @@
+[
+ ["gqa","rope","tested","Chapter 5 reference GPT only. Head width must be even and query count divisible by KV heads.","code/checks.py"],
+ ["latent","rope","unsupported","Tiny uses learned absolute positions. Implement a separate rotary path and verify projection absorption at nonzero offsets.","23-architecture-lab.md"],
+ ["experts","loop","conditional","Charge balance and z-loss at every invocation. Check task gradients and load per pass.","code/architectures.py"],
+ ["experts","expert-parallel","unsupported","Reference routing stays local. Distributed dispatch and inverse scatter need a separate implementation.","25-distributed-training.md"],
+ ["loop","kv-cache","unsupported","Tiny recomputes prefixes. A cached implementation needs state indexed by pass or an explicitly tested sharing rule.","16-architectures-to-explore.md"],
+ ["delta","isolated-packing","unsupported","Reset the matrix state at each boundary, and mask the target transition. Flat packing carries context.","23-architecture-lab.md"],
+ ["selective","isolated-packing","unsupported","Reset recurrent state and the shifted label at every boundary.","21-corpus-engineering.md"],
+ ["tied","mup","conditional","Specify separate readout scaling and verify both gradient contributions across widths.","24-optimization.md"],
+ ["long-context","fp8","untested","Measure saturation, score ranges and position-dependent loss against a higher precision control.","24-optimization.md"],
+ ["bytes","dense","conditional","Dense attention scores grow quadratically in the expanded length. Include local patch costs when comparing.","22-tokenizer-engineering.md"],
+ ["adaptive-depth","batching","conditional","The chapter example exits for the batch. Measure per-example exit depths before implementing compaction.","16-architectures-to-explore.md"],
+ ["delta","dense","tested","Tiny hybrid executes one matrix-state layer followed by full attention. Global cache remains linear.","code/checks.py"],
+ ["gqa","swiglu","tested","Tiny composition recipe exercises 4 queries and 2 KV heads with a gated feed-forward network.","agent/recipes/composition.json"]
+]

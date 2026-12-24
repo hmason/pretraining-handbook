@@ -1,0 +1,10 @@
+{
+ "question":"Does sharing keys and values preserve quality at this width?",
+ "lesson":"Two query heads sharing keys and values can use less stored state. This CPU implementation expands them for attention, so timing cannot establish a serving gain.",
+ "prediction":"GQA will stay within 0.1 bits per byte of dense at width 32.",
+ "rival":"Sharing removes features the task needs, and quality drops by more than 0.1.",
+ "next_test":"Measure compact cached decoding and test width 64 before choosing a deployment layout.",
+ "seeds":[11,22], "steps":30,"max_updates":120, "capacity":320,
+ "min_gain":0.01,"max_regression":0.05,
+ "arms":[{"name":"dense","vocab":320},{"name":"grouped","vocab":320,"kind":"gqa"}]
+}

@@ -1,0 +1,9 @@
+# Direct requirements for the CPU labs. Choose a matching PyTorch wheel for the host.
+numpy==2.5.5
+torch==2.11.0
+tokenizers==0.23.3
+regex==2026.12.23
+# Export and reload
+transformers==5.27.1
+huggingface-hub==2.8.0
+safetensors==0.8.0
