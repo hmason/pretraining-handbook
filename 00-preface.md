@@ -8,7 +8,7 @@ Its method is measurement. Every planning number starts as a published figure or
 
 **Why pre-training.** Pre-training establishes a distribution over continuations. Later stages can teach facts, new formats and strategies. Budget data generation, verification, rollouts and inference separately. Chapter 26 measures their contribution.
 
-**Who it's for.** You know Python and PyTorch, and what a transformer is in outline. You don't need distributed-systems experience: Part I uses a single accelerator, and Chapter 13 introduces multi-GPU training from there.
+**Who it's for.** You know Python and PyTorch, and what a transformer is in outline. If you are new to the field, start with the one-page [plain-English overview](00b-how-training-works.md). You don't need distributed-systems experience: Part I uses a single accelerator, and Chapter 13 introduces multi-GPU training from there.
 
 **Learning alongside an agent.** Ask the agent to explain what it expects before a run and how each result changes the next decision. The [research workflow](agent/INDEX.md) keeps a history of those predictions and revisions. Try the [worked example](agent/tokenizer-case.md) before reading Chapter 22.
 

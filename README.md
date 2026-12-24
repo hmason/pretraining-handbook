@@ -23,6 +23,7 @@ The original hardware chapters use a historical GPT-2 case study. The companion 
 ## Contents
 
 - [Preface](00-preface.md)
+- [How training works, in plain English](00b-how-training-works.md)
 
 **Part I — Foundations**
 
