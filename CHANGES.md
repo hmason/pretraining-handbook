@@ -28,3 +28,9 @@ The CPU reference operators prioritize legibility. Dense masks, explicit KV expa
 - [Five CPU studies](agent/recipes/INDEX.md) covering 30 proxy fits plus a same-conditions replay. The [tokenizer follow-up](agent/research/masking.md) adds two fresh seeds to the original pair.
 - [Diagnostics](agent/diagnostics.json), [compatibility records](agent/compatibility.json) and [research strategy](agent/research/INDEX.md) with explicit limits on what the evidence supports.
 - Tiny now accepts an ordered mixer stack, repeated depth, gated and expert feed-forward layers, RMSNorm and an optional valid-vocabulary mask. The earlier 64 comparisons reproduced apart from time.
+
+## 30 December 2026 · Release cost lab
+
+- [§27.5](27-release.md#275-when-higher-accuracy-costs-more) replays a base calendar classifier and its LoRA adapter on the same 24 synthetic messages. Sending every message to review costs less than both at the default price of a missed review. A hard limit on missed reviews rules out both classifiers.
+- [release_cost.py](code/release_cost.py) reads the [paired predictions](results/calendar.csv) with the standard library and reports every policy tied at the lowest cost. [Regression checks](code/release_cost_checks.py) cover the recorded counts, invalid labels and costs, and each break-even point.
+- The 48 recorded predictions reproduced from the original checkpoint and saved adapter. The costs are illustrative. The synthetic test set cannot estimate live error rates.

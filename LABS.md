@@ -16,6 +16,15 @@ python code/objectives.py
 
 The first test checks learning mechanics on a synthetic phrase distribution. The integration test constructs a separate text fixture and compares an interrupted training run with an uninterrupted one. Omit `--export` if running with only the core packages. No corpus download, credentials or rented hardware are needed.
 
+## Replay a release decision
+
+[Section 27.5](27-release.md#275-when-higher-accuracy-costs-more) compares two classifiers and an always-review policy on the same calendar messages. Predict which costs least before running the replay. Only Python 3 and the [recorded predictions](results/calendar.csv) are required. The commands below run offline without installing packages or training a model.
+
+```bash
+python code/release_cost.py
+python code/release_cost_checks.py
+```
+
 ## Train a model and export it
 
 The fixture generator makes 400 training documents and 40 validation documents. It requires a new output directory. Use its printed vocabulary size if changing the generator. The trainer picks CUDA when available. Set `CUDA_VISIBLE_DEVICES=""` to reproduce the CPU path.
