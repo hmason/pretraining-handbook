@@ -41,8 +41,13 @@ class ReleaseCostTests(unittest.TestCase):
                 self.assertIn(["adapter", "14/24", "0", "5", "5", adapter], rows)
                 self.assertIn(f"Lowest cost: {winner}", result.stdout)
 
+    def test_just_below_break_even(self):
+        result = self.replay("--missed-review", "0.74" + "9" * 30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Lowest cost: adapter", result.stdout)
+
     def test_invalid_cost(self):
-        for value in ("-1", "NaN", "Infinity", "oops"):
+        for value in ("-1", "NaN", "Infinity", "oops", "1e1000000"):
             with self.subTest(value=value):
                 self.assertEqual(self.replay("--missed-review", value).returncode, 2)
 
