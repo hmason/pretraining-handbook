@@ -5,6 +5,9 @@ import re
 from decimal import Decimal, localcontext
 from pathlib import Path
 
+# The third policy sends every message to review; its predictions follow from the gold labels.
+POLICIES = ("base", "adapter", "always-review")
+
 
 def load_cases():
     path = Path(__file__).resolve().parents[1] / "results" / "calendar.csv"
@@ -16,7 +19,8 @@ def score(cases, model):
     labels = {"book", "move", "cancel", "review"}
     correct = unnecessary = wrong = missed = 0
     for case in cases:
-        gold, prediction = case["gold"], case[model]
+        gold = case["gold"]
+        prediction = "review" if model == "always-review" else case[model]
         if gold not in labels or prediction not in labels:
             raise ValueError(f"Unknown calendar label in {case}")
         if gold == prediction:
@@ -30,6 +34,12 @@ def score(cases, model):
     return correct, unnecessary, wrong, missed
 
 
+def lowest(costs):
+    """Every policy tied at the minimum cost, in row order."""
+    least = min(costs.values())
+    return [model for model in POLICIES if costs[model] == least]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--missed-review", default="10",
@@ -41,17 +51,18 @@ def main():
 
     cases = load_cases()
     costs = {}
-    print("model    correct  unnecessary  wrong  missed  cost")
+    print("model          correct  unnecessary  wrong  missed  cost")
     with localcontext() as ctx:
         # Keep all input digits plus room for the sum over the cases.
         ctx.prec = len(args.missed_review) + len(str(len(cases))) + 1
-        for model in ("base", "adapter"):
+        for model in POLICIES:
             correct, unnecessary, wrong, missed = score(cases, model)
             costs[model] = unnecessary + 2 * wrong + price * missed
             accuracy = f"{correct}/{len(cases)}"
-            print(f"{model:8} {accuracy:>7} {unnecessary:12} {wrong:6} {missed:7}  {costs[model]}")
-    winner = "tie" if costs["base"] == costs["adapter"] else min(costs, key=costs.get)
-    print(f"Lowest cost: {winner}")
+            shown = format(costs[model].normalize(), "f")
+            print(f"{model:14} {accuracy:>7} {unnecessary:12} {wrong:6} {missed:7}  {shown}")
+        winners = lowest(costs)
+    print(f"Lowest cost: {', '.join(winners)}")
 
 
 if __name__ == "__main__":

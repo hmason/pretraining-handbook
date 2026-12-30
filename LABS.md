@@ -18,7 +18,7 @@ The first test checks learning mechanics on a synthetic phrase distribution. The
 
 ## Replay a release decision
 
-[Section 27.5](27-release.md#275-when-higher-accuracy-costs-more) compares two classifiers on the same calendar messages. Predict which costs less before running the replay. Only Python 3 and the [recorded predictions](results/calendar.csv) are required. The commands below run offline without installing packages or training a model.
+[Section 27.5](27-release.md#275-when-higher-accuracy-costs-more) compares two classifiers and an always-review policy on the same calendar messages. Predict which costs least before running the replay. Only Python 3 and the [recorded predictions](results/calendar.csv) are required. The commands below run offline without installing packages or training a model.
 
 ```bash
 python code/release_cost.py
