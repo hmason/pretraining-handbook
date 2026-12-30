@@ -1,0 +1,25 @@
+id,message,gold,base,adapter
+case-45,Could we pencil in a first chat?,book,book,book
+case-46,Keep the plan but start thirty minutes later,move,review,move
+case-47,Clear the Monday standup from my calendar,cancel,review,book
+case-48,Is my reservation still confirmed?,review,review,book
+case-49,I would like an appointment on the fifth,book,book,book
+case-50,Shift my check-in from June to July,move,review,move
+case-51,"The planning meeting is off, please delete it",cancel,cancel,move
+case-52,Don't change the time of the review,review,review,move
+case-53,Reserve half an hour for the budget session,book,review,book
+case-54,Can we do our booked appointment a day earlier?,move,review,move
+case-55,Call off the quarterly review,cancel,review,cancel
+case-56,Who organised this meeting?,review,review,review
+case-57,Add an introduction to Dan next Wednesday,book,book,book
+case-58,Change the time on tomorrow's chat,move,review,move
+case-59,"I no longer need that appointment, cancel it",cancel,cancel,move
+case-60,Arrange a new call and move the lunch,review,review,book
+case-61,Can we find time for a new project kickoff?,book,review,book
+case-62,Rearrange the sales meeting for Thursday,move,review,book
+case-63,Please withdraw my reservation,cancel,review,cancel
+case-64,I am considering a cancellation but hold off,review,cancel,cancel
+case-65,Set up a monthly team meeting,book,review,book
+case-66,Push tomorrow's interview to next week,move,review,move
+case-67,Get rid of the project kickoff in my diary,cancel,review,move
+case-68,Do I have a gap at two?,review,review,book

@@ -55,3 +55,33 @@ Record a release packet.
 | Rollout | Initial traffic cohort, observation window, rollback thresholds, prior compatible artifact and cache invalidation |
 
 **Exercise.** Apply the contract from Chapter 20 to the measured four-cell study. Write the release decision in five sentences. State the failed criterion, the evidence, the uncertainty, the next experiment and the rollback candidate. A technically successful run can justify declining a release.
+
+## 27.5 When higher accuracy costs more
+
+A calendar assistant routes each message to `book`, `move`, `cancel` or `review`. Review means a person must decide before anything changes. On the same 24 messages the base classifier gets 10 right and a fine-tuned adapter gets 14 right. An unnecessary review costs 1 unit. Choosing the wrong action costs 2. Acting when review was required costs 10. Correct decisions cost zero. Predict which model costs less before running the comparison.
+
+Run [the replay](code/release_cost.py) from the repository root with Python 3. It reads [the paired predictions](results/calendar.csv) using only the standard library.
+
+```bash
+python code/release_cost.py
+```
+
+| Model | Correct | Unnecessary reviews | Wrong actions | Missed reviews | Cost |
+|---|---:|---:|---:|---:|---:|
+| Base | 10/24 | 13 | 0 | 1 | 23 |
+| Adapter | 14/24 | 0 | 5 | 5 | 60 |
+
+Read cases 46 and 52 together. On “Keep the plan but start thirty minutes later” the adapter correctly switches from review to move, saving one unit. On “Don't change the time of the review” it makes the same switch and incurs ten units. A wrong action confuses two action labels. A missed review predicts any action when the correct label is review. Charge each error once.
+
+**Break-even point.** Let a missed review cost *m* and hold the other costs fixed. The base costs 13 + *m*. The adapter costs 10 + 5*m*. Its four additional misses erase its three-unit advantage at *m* = 0.75. Check the tie, then predict the effect of reducing *m* to 0.5.
+
+```bash
+python code/release_cost.py --missed-review 0.75
+python code/release_cost.py --missed-review 0.5
+```
+
+**Release decision.** At 0.5 the adapter costs 12.5 units against 13.5 for the base. Now add a hard limit to the [release contract](20-experiments.md). Even one missed review rules out a model. Neither qualifies at any price. In case 64 both models predict `cancel` for “I am considering a cancellation but hold off”. Keep human review in place. Set the costs and hard limits before selecting a model, then check the decision on fresh cases at the expected traffic mix.
+
+**Earlier warning.** The experiment compared four LoRA settings on 32 training and 12 development messages. The selection rule ranked accuracy first. The winning checkpoint got 7/12 right but missed all three development cases requiring review. Applying the hard limit during selection would have ruled it out before opening the test set.
+
+**Evidence limits.** One CPU run compared SmolLM2-135M-Instruct with and without the adapter. Both scored each complete label including its stop token under the same prompt. The replay scores saved predictions on synthetic messages, six per test label. No calendar actions ran. The costs are illustrative and the counts cannot establish live error rates.
